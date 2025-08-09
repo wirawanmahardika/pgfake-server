@@ -1,0 +1,31 @@
+@startuml "pgfake usecase diagram"
+left to right direction
+actor Developer
+actor "Customer (Simulasi)" as Customer
+actor "Merchant Website/App" as Merchant
+
+rectangle "Payment Gateway Fake System" {
+    usecase "Register Account" as UC1
+    usecase "Login" as UC2
+    usecase "Generate API Key" as UC3
+    usecase "Create Payment Request" as UC4
+    usecase "Redirect to Payment Page" as UC5
+    usecase "Simulate Payment Success/Fail" as UC6
+    usecase "Send Payment Callback" as UC7
+    usecase "Check Transaction Status" as UC8
+}
+
+Developer --> UC1
+Developer --> UC2
+Developer --> UC3
+Developer --> UC4
+Developer --> UC8
+
+Merchant --> UC4
+UC4 --> UC5
+Customer --> UC5
+Customer --> UC6
+UC6 --> UC7
+UC7 --> Merchant
+
+@enduml
