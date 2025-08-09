@@ -1,21 +1,13 @@
 package main
 
 import (
-	"fmt"
-	"time"
+	"pgfake/config"
+	"pgfake/internal/infrastructure"
 )
 
-func say(s string, delay int) {
-	for i := 0; i < 3; i++ {
-		fmt.Println(s)
-		time.Sleep(time.Duration(delay) * time.Second) // Pause for a second
-	}
-}
-
 func main() {
-	// This new goroutine runs concurrently with the calling one
-	go say("world", 1)
+	infrastructure.GetDBConnection()
+	server := infrastructure.FiberServer()
 
-	// This is still going to run in the same way as before, synchronously
-	say("hello", 2)
+	server.Listen("127.0.0.1:" + config.AppConfig.Port)
 }
