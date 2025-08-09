@@ -6,8 +6,8 @@ import (
 )
 
 func main() {
-	infrastructure.GetDBConnection()
-	server := infrastructure.FiberServer()
+	db := infrastructure.GetDBConnection()
+	server := infrastructure.FiberServer(db)
 
 	server.Listen("127.0.0.1:" + config.AppConfig.Port)
 }
