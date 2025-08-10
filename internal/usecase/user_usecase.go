@@ -30,6 +30,7 @@ func (uc *userUsecaseImpl) Register(req *dto.UserRegisterRequest) (err error) {
 
 	var countUser int64
 	if err = uc.db.Model(&domain.User{}).Where("email = ?", req.Email).Count(&countUser).Error; err != nil {
+		pkg.Logger.Error(err)
 		return
 	} else if countUser > 0 {
 		return fiber.NewError(403, "email sudah terdaftar")
@@ -37,6 +38,7 @@ func (uc *userUsecaseImpl) Register(req *dto.UserRegisterRequest) (err error) {
 
 	hashedPass, err := pkg.HashPassword(req.Password)
 	if err != nil {
+		pkg.Logger.Error(err)
 		return
 	}
 
@@ -57,7 +59,10 @@ func (uc *userUsecaseImpl) Login(req *dto.UserLoginRequest) (res dto.UserLoginRe
 	if err = uc.db.Take(&user, "email = ?", req.Email).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			err = fiber.NewError(401, "email tidak terdaftar")
+			return
 		}
+
+		pkg.Logger.Error(err)
 		return
 	}
 
@@ -68,6 +73,7 @@ func (uc *userUsecaseImpl) Login(req *dto.UserLoginRequest) (res dto.UserLoginRe
 
 	token, err := pkg.CreateJWTToken(user.ID)
 	if err != nil {
+		pkg.Logger.Error(err)
 		return
 	}
 

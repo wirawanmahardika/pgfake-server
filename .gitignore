@@ -11,6 +11,7 @@
 bin/
 build/
 tmp/
+logs/
 
 # Go workspace & module cache (tidak wajib di-ignore, tergantung kebutuhan)
 # /vendor/ jika pakai go mod vendor
