@@ -10,6 +10,7 @@ import (
 
 type UserHandler interface {
 	Register(c *fiber.Ctx) (err error)
+	Login(c *fiber.Ctx) (err error)
 }
 
 func NewUserHandler(uc usecase.UserUsecase) UserHandler {
@@ -31,4 +32,18 @@ func (h *UserHanderImpl) Register(c *fiber.Ctx) (err error) {
 	}
 
 	return c.SendString("Berhasil melakukan pendaftaran")
+}
+
+func (h *UserHanderImpl) Login(c *fiber.Ctx) (err error) {
+	req := new(dto.UserLoginRequest)
+	if err = c.BodyParser(req); err != nil {
+		return pkg.BodyParserError
+	}
+
+	res, err := h.uc.Login(req)
+	if err != nil {
+		return
+	}
+
+	return c.JSON(res)
 }

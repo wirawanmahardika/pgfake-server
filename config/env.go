@@ -7,9 +7,10 @@ import (
 )
 
 type Config struct {
-	AppName string
-	Port    string
-	GoEnv   string
+	AppName   string
+	Port      string
+	GoEnv     string
+	JwtSecret string
 
 	DbUsername string
 	DbPassword string
@@ -30,6 +31,7 @@ func init() {
 		AppName:    os.Getenv("APP_NAME"),
 		Port:       os.Getenv("PORT"),
 		GoEnv:      os.Getenv("GO_ENV"),
+		JwtSecret:  os.Getenv("JWT_SECRET"),
 		DbUsername: os.Getenv("DB_USERNAME"),
 		DbPassword: os.Getenv("DB_PASSWORD"),
 		DbName:     os.Getenv("DB_NAME"),

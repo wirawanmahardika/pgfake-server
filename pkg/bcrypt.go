@@ -7,3 +7,7 @@ func HashPassword(password string) (result string, err error) {
 	result = string(passInByte)
 	return
 }
+
+func VerifyPassword(pass, plainPass string) (err error) {
+	return bcrypt.CompareHashAndPassword([]byte(pass), []byte(plainPass))
+}

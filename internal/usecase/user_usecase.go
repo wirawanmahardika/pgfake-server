@@ -1,6 +1,7 @@
 package usecase
 
 import (
+	"errors"
 	"pgfake/internal/delivery/dto"
 	"pgfake/internal/domain"
 	"pgfake/pkg"
@@ -11,6 +12,7 @@ import (
 
 type UserUsecase interface {
 	Register(req *dto.UserRegisterRequest) (err error)
+	Login(req *dto.UserLoginRequest) (res dto.UserLoginResponse, err error)
 }
 
 func NewUserUsecase(db *gorm.DB) UserUsecase {
@@ -44,4 +46,32 @@ func (uc *userUsecaseImpl) Register(req *dto.UserRegisterRequest) (err error) {
 		Password: hashedPass,
 	}
 	return uc.db.Create(&user).Error
+}
+
+func (uc *userUsecaseImpl) Login(req *dto.UserLoginRequest) (res dto.UserLoginResponse, err error) {
+	if err = pkg.Validation.Struct(req); err != nil {
+		return
+	}
+
+	var user domain.User
+	if err = uc.db.Take(&user, "email = ?", req.Email).Error; err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			err = fiber.NewError(401, "email tidak terdaftar")
+		}
+		return
+	}
+
+	if err = pkg.VerifyPassword(user.Password, req.Password); err != nil {
+		err = fiber.NewError(401, "Password salah")
+		return
+	}
+
+	token, err := pkg.CreateJWTToken(user.ID)
+	if err != nil {
+		return
+	}
+
+	res.Message = "berhasil login"
+	res.Token = token
+	return
 }

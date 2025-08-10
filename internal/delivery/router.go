@@ -18,4 +18,5 @@ func userRoute(router *fiber.App, db *gorm.DB) {
 
 	userRouter := router.Group("/users")
 	userRouter.Post("/register", userHandler.Register)
+	userRouter.Post("/login", userHandler.Login)
 }
