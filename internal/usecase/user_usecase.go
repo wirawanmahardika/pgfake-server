@@ -7,12 +7,14 @@ import (
 	"pgfake/pkg"
 
 	"github.com/gofiber/fiber/v2"
+	"github.com/google/uuid"
 	"gorm.io/gorm"
 )
 
 type UserUsecase interface {
 	Register(req *dto.UserRegisterRequest) (err error)
 	Login(req *dto.UserLoginRequest) (res dto.UserLoginResponse, err error)
+	CreateApiKey(idUser string) (err error)
 }
 
 func NewUserUsecase(db *gorm.DB) UserUsecase {
@@ -80,4 +82,8 @@ func (uc *userUsecaseImpl) Login(req *dto.UserLoginRequest) (res dto.UserLoginRe
 	res.Message = "berhasil login"
 	res.Token = token
 	return
+}
+
+func (uc *userUsecaseImpl) CreateApiKey(idUser string) (err error) {
+	return uc.db.Model(&domain.User{ID: idUser}).UpdateColumn("api_key", uuid.NewString()).Error
 }

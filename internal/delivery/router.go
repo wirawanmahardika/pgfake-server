@@ -2,6 +2,7 @@ package api
 
 import (
 	"pgfake/internal/delivery/api"
+	"pgfake/internal/delivery/middleware"
 	"pgfake/internal/usecase"
 
 	"github.com/gofiber/fiber/v2"
@@ -19,4 +20,7 @@ func userRoute(router *fiber.App, db *gorm.DB) {
 	userRouter := router.Group("/users")
 	userRouter.Post("/register", userHandler.Register)
 	userRouter.Post("/login", userHandler.Login)
+
+	userRouter.Use(middleware.JwtAuth)
+	userRouter.Post("/api-key", userHandler.CreateApiKey)
 }

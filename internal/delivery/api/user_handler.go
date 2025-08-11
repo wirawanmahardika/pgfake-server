@@ -11,6 +11,7 @@ import (
 type UserHandler interface {
 	Register(c *fiber.Ctx) (err error)
 	Login(c *fiber.Ctx) (err error)
+	CreateApiKey(c *fiber.Ctx) (err error)
 }
 
 func NewUserHandler(uc usecase.UserUsecase) UserHandler {
@@ -46,4 +47,13 @@ func (h *UserHanderImpl) Login(c *fiber.Ctx) (err error) {
 	}
 
 	return c.JSON(res)
+}
+
+func (h *UserHanderImpl) CreateApiKey(c *fiber.Ctx) (err error) {
+	idUser := pkg.GetUserID(c)
+	if err = h.uc.CreateApiKey(idUser); err != nil {
+		return
+	}
+
+	return c.SendString("Berhasil membuat api key")
 }
