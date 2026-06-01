@@ -1,4 +1,4 @@
-package api
+package handler
 
 import (
 	"pgfake/internal/delivery/dto"
