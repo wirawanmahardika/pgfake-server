@@ -8,13 +8,16 @@ import (
 )
 
 type User struct {
-	ID        string    `json:"id"`
-	Email     string    `json:"email"`
-	Username  string    `json:"username"`
-	ApiKey    string    `json:"api_key"`
-	Password  string    `json:"password"`
+	ID        string    `gorm:"primaryKey;type:text" json:"id"`
+	Email     string    `gorm:"type:text;not null;unique" json:"email"`
+	Username  string    `gorm:"type:text;not null;unique" json:"username"`
+	ApiKey    string    `gorm:"type:text;unique" json:"api_key"`
+	Password  string    `gorm:"type:text" json:"password"`
 	CreatedAt time.Time `json:"created_at"`
 	UpdatedAt time.Time `json:"updated_at"`
+
+	// Relasi Has-Many ke Transactions
+	Transactions []Transaction `gorm:"foreignKey:UserID;constraint:OnDelete:CASCADE" json:"transactions,omitempty"`
 }
 
 func (u *User) BeforeCreate(tx *gorm.DB) (err error) {

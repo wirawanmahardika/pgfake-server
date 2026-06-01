@@ -39,4 +39,4 @@ context.json
 .context
 
 # database
-storage
+storage/*
