@@ -4,11 +4,11 @@ import (
 	"pgfake/internal/delivery/dto"
 	"pgfake/internal/usecase"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 type PaymentHandler interface {
-	Create(c *fiber.Ctx) (err error)
+	Create(c fiber.Ctx) (err error)
 }
 
 func NewPaymentHandler(uc usecase.PaymentUsecase) PaymentHandler {
@@ -19,9 +19,9 @@ type paymentHandlerImpl struct {
 	uc usecase.PaymentUsecase
 }
 
-func (h *paymentHandlerImpl) Create(c *fiber.Ctx) (err error) {
+func (h *paymentHandlerImpl) Create(c fiber.Ctx) (err error) {
 	req := new(dto.CreatePaymentRequest)
-	if err = c.BodyParser(req); err != nil {
+	if err = c.Bind().Form(req); err != nil {
 		return
 	}
 

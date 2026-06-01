@@ -12,6 +12,7 @@ type Config struct {
 	GoEnv     string
 	JwtSecret string
 
+	DbUrl      string
 	DbUsername string
 	DbPassword string
 	DbName     string
@@ -36,6 +37,7 @@ func init() {
 		GoEnv:       os.Getenv("GO_ENV"),
 		JwtSecret:   os.Getenv("JWT_SECRET"),
 		DbUsername:  os.Getenv("DB_USERNAME"),
+		DbUrl:       os.Getenv("DB_URL"),
 		DbPassword:  os.Getenv("DB_PASSWORD"),
 		DbName:      os.Getenv("DB_NAME"),
 		DbPort:      os.Getenv("DB_PORT"),

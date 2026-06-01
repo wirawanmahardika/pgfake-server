@@ -5,13 +5,13 @@ import (
 	"pgfake/internal/usecase"
 	"pgfake/pkg"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 )
 
 type UserHandler interface {
-	Register(c *fiber.Ctx) (err error)
-	Login(c *fiber.Ctx) (err error)
-	CreateApiKey(c *fiber.Ctx) (err error)
+	Register(c fiber.Ctx) (err error)
+	Login(c fiber.Ctx) (err error)
+	CreateApiKey(c fiber.Ctx) (err error)
 }
 
 func NewUserHandler(uc usecase.UserUsecase) UserHandler {
@@ -22,9 +22,9 @@ type UserHanderImpl struct {
 	uc usecase.UserUsecase
 }
 
-func (h *UserHanderImpl) Register(c *fiber.Ctx) (err error) {
+func (h *UserHanderImpl) Register(c fiber.Ctx) (err error) {
 	req := new(dto.UserRegisterRequest)
-	if err = c.BodyParser(req); err != nil {
+	if err = c.Bind().JSON(req); err != nil {
 		return pkg.BodyParserError
 	}
 
@@ -35,9 +35,9 @@ func (h *UserHanderImpl) Register(c *fiber.Ctx) (err error) {
 	return c.SendString("Berhasil melakukan pendaftaran")
 }
 
-func (h *UserHanderImpl) Login(c *fiber.Ctx) (err error) {
+func (h *UserHanderImpl) Login(c fiber.Ctx) (err error) {
 	req := new(dto.UserLoginRequest)
-	if err = c.BodyParser(req); err != nil {
+	if err = c.Bind().JSON(req); err != nil {
 		return pkg.BodyParserError
 	}
 
@@ -49,7 +49,7 @@ func (h *UserHanderImpl) Login(c *fiber.Ctx) (err error) {
 	return c.JSON(res)
 }
 
-func (h *UserHanderImpl) CreateApiKey(c *fiber.Ctx) (err error) {
+func (h *UserHanderImpl) CreateApiKey(c fiber.Ctx) (err error) {
 	idUser := pkg.GetUserID(c)
 	if err = h.uc.CreateApiKey(idUser); err != nil {
 		return

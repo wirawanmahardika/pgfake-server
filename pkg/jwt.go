@@ -4,7 +4,7 @@ import (
 	"pgfake/config"
 	"time"
 
-	"github.com/gofiber/fiber/v2"
+	"github.com/gofiber/fiber/v3"
 	"github.com/golang-jwt/jwt/v5"
 )
 
@@ -18,7 +18,7 @@ func CreateJWTToken(id string) (string, error) {
 	return token.SignedString([]byte(config.AppConfig.JwtSecret))
 }
 
-func GetUserID(c *fiber.Ctx) string {
+func GetUserID(c fiber.Ctx) string {
 	user := c.Locals("user").(*jwt.Token)
 	claims := user.Claims.(jwt.MapClaims)
 	return claims["id"].(string)

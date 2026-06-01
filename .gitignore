@@ -37,3 +37,6 @@ Thumbs.db
 
 context.json
 .context
+
+# database
+storage

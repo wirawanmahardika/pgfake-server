@@ -1,31 +1,36 @@
-@startuml "pgfake usecase diagram"
+@startuml "pgfake usecase diagram corrected"
 left to right direction
-actor Developer
+
+actor "Developer (Merchant Admin)" as Developer
 actor "Customer (Simulasi)" as Customer
-actor "Merchant Website/App" as Merchant
+actor "Merchant Server/App" as Merchant
 
 rectangle "Payment Gateway Fake System" {
-    usecase "Register Account" as UC1
-    usecase "Login" as UC2
-    usecase "Generate API Key" as UC3
-    usecase "Create Payment Request" as UC4
-    usecase "Redirect to Payment Page" as UC5
-    usecase "Simulate Payment Success/Fail" as UC6
-    usecase "Send Payment Callback" as UC7
-    usecase "Check Transaction Status" as UC8
+    usecase "Register & Login Account" as UC1
+    usecase "Generate API Key" as UC2
+    usecase "Create Payment Request (API)" as UC3
+    usecase "Render Payment Page" as UC4
+    usecase "Simulate Payment Status (Success/Fail)" as UC5
+    usecase "Send HTTP Callback (Webhook)" as UC6
+    usecase "Check Transaction Status" as UC7
 }
 
+' Interaksi Developer
 Developer --> UC1
 Developer --> UC2
-Developer --> UC3
-Developer --> UC4
-Developer --> UC8
+Developer --> UC7
 
-Merchant --> UC4
-UC4 --> UC5
+' Interaksi Merchant System (Integrasi API)
+Merchant --> UC3
+Merchant --> UC7
+
+' Interaksi Customer & Alur Sistem
+Customer --> UC4
 Customer --> UC5
-Customer --> UC6
-UC6 --> UC7
-UC7 --> Merchant
+
+' Relasi Internal Use Case (Ketergantungan Sistem)
+UC3 ..> UC4 : <<include>>
+UC5 ..> UC6 : <<include>>
+UC6 --> Merchant : Deliver payload
 
 @enduml
